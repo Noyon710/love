@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nafisa ❤️ Noyon</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* Body & Background */
+body{
+  font-family:'Poppins',sans-serif;
+  overflow-y:auto;
+  margin:0;
+  background:linear-gradient(-45deg,#ff9ecf,#ff4fa3,#ff1f7a,#ff66c4);
+  background-size:400% 400%;
+  animation:gradient 12s ease infinite;
+  color:white;
+  padding:10px;
+}
+
+/* Gradient Animation */
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  color:white;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+  pointer-events:none;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0);}
+  100%{transform:translateY(-10vh) scale(1.5);}
+}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(20px);
+  padding:20px;
+  border-radius:25px;
+  box-shadow:0 0 30px rgba(255,255,255,0.3);
+  max-width:95%;
+  margin:20px auto;
+  text-align:center;
+  animation:fadeIn 1.5s ease;
+}
+.card:hover{
+  transform:scale(1.03);
+  transition:0.5s;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.95);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* Glow Button */
+.glow-btn{
+  animation:glow 2s infinite alternate;
+  font-size:16px;
+  padding:12px 20px;
+}
+@keyframes glow{
+  from{box-shadow:0 0 10px white;}
+  to{box-shadow:0 0 25px white;}
+}
+
+/* Fireworks */
+.firework{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+
+/* Typing Letter */
+.typing{
+  font-size:16px;
+  font-weight:300;
+  min-height:250px;
+  margin-top:15px;
+  line-height:1.5;
+  white-space:pre-wrap;
+  text-align:left;
+  max-height:400px;
+  overflow-y:auto;
+  padding:10px;
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:15px;
+}
+
+/* Surprise Screen */
+#surprise{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff4fa3,#ff1f7a);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  font-size:32px;
+  font-weight:800;
+  z-index:50;
+  transform:scale(0);
+  transition:0.5s;
+}
+#surprise.show{
+  transform:scale(1);
+}
+
+/* Responsive */
+@media (max-width:500px){
+  .card img{
+    width:120px;
+    height:120px;
+  }
+  .card h1{
+    font-size:1.8rem;
+  }
+  .typing{
+    font-size:14px;
+    max-height:300px;
+  }
+  .glow-btn{
+    font-size:14px;
+    padding:10px 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0;i<40;i++){
+  let heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*5+4)+"s";
+  heart.style.fontSize=(Math.random()*15+12)+"px";
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- Proposal + Letter Card -->
+<div class="card">
+
+  <!-- 👉 CHANGE IMAGE ONLY HERE -->
+  <img src="WhatsApp Image 2026-02-14 at 15.05.29.jpeg" 
+       class="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-white shadow-lg object-cover">
+
+  <!-- Italic Valentine Heading -->
+  <h1 class="text-3xl md:text-4xl font-extrabold mb-4 text-pink-800 italic font-serif">
+    <span class="font-serif">Nafisa</span> ❤️ <span class="font-serif">Noyon</span>
+  </h1>
+
+  <!-- Typing Letter -->
+  <p id="typing" class="typing mb-4"></p>
+
+  <!-- Proposal Button -->
+  <button onclick="propose()" 
+  class="glow-btn bg-white text-pink-600 font-bold rounded-full hover:bg-pink-600 hover:text-white transition duration-500 w-full max-w-xs">
+  💍 Will You Be My Life Partner?
+  </button>
+
+</div>
+
+<!-- Surprise Screen -->
+<div id="surprise">
+  💖 SHE SAID YES 💖
+  <br><br>
+  Forever Starts Now 💍✨
+</div>
+
+<!-- Romantic Music -->
+<audio id="music" autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b7c4d49d2.mp3?filename=romantic-love-112199.mp3">
+</audio>
+
+<script>
+// Typing Love Letter
+const letterText = `Dear My Love Nafisa,
+
+From the moment I met you, my heart knew that it had found its home. 
+Every smile of yours lights up my world, every laugh echoes in my soul. 
+You are my peace in the chaos, my warmth in the cold, my sunshine in every storm.
+
+You are my heartbeat, my happiness, my forever dream ❤️ I promise to stand beside you for the rest of my life.
+
+I dream of holding your hand forever, walking beside you through every joy and challenge, 
+and creating a world together where love is endless and laughter never fades. 
+
+Forever yours,
+Noyon ❤️`;
+
+let i=0;
+function typeLetter(){
+  if(i<letterText.length){
+    document.getElementById("typing").innerHTML+=letterText.charAt(i);
+    i++;
+    setTimeout(typeLetter,40);
+  }
+}
+typeLetter();
+
+// Proposal Button Function
+function propose(){
+ document.getElementById("surprise").classList.add("show");
+
+ // Fireworks
+ for(let i=0;i<80;i++){ // reduce for mobile performance
+   let fw=document.createElement("div");
+   fw.classList.add("firework");
+   fw.style.left="50%";
+   fw.style.top="50%";
+   fw.style.setProperty('--x',(Math.random()*400-200)+"px");
+   fw.style.setProperty('--y',(Math.random()*400-200)+"px");
+   document.body.appendChild(fw);
+   setTimeout(()=>fw.remove(),1000);
+ }
+}
+</script>
+
+</body>
+</html>
